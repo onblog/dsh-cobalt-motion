@@ -2,6 +2,25 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-23
+
+### Added
+
+- An ambient cobalt aurora around the page, themed by the Host link accent.
+- A cobalt comet sweeping the conversation header's bottom divider, faster during a running task.
+- A running-state light band falling through the conversation column.
+- Tool ripples triggered by running tool-call ids, plus completion/error afterglow flashes.
+- A stronger send ignition: three bright rings, a cobalt wash, and a larger animated rocket that climbs from the send side to the top of the viewport with a long glowing trail.
+- A subtle aurora parallax. The cursor shape itself is unchanged.
+
+### Changed
+
+- Completion, error and tool-ripple triggers use the session's public timeline metadata and running tool-call ids only. No message text is read.
+
+### Compatibility
+
+- Targets DSH `^0.3.0-rc.4`; tested on `0.3.0-rc.4`.
+
 ## [0.2.1] - 2026-12-23
 
 ### Added

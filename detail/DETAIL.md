@@ -1,29 +1,34 @@
 # dsh-cobalt-motion
 
-Cobalt Motion is a small, local-only visual layer for the DeepSeek Harness Web UI. It adds slow cobalt light to the page, composer, conversation column and sidebars; speeds the glow up while the current session runs; highlights a pending question; and launches a short confetti burst when a turn completes.
+Cobalt Motion is a small, local-only motion layer for the DeepSeek Harness Web UI. It wraps everyday work in slow cobalt light: an ambient aurora, orbit rings around the page and composer, ripples for running tool calls, a send ignition, and completion afterglow with confetti. There is no settings page.
 
 ## What you see
 
-- **Page frame**: a thin rotating light travels around the outer edge of the page, with a faint ambient border.
-- **Always-on rings**: the composer card, conversation column and both sidebars (when open) carry a slow matching ring.
-- **Running state**: while the main-view session is running, every ring animates faster, shines brighter and becomes slightly wider. The composer also gets a soft glow.
+- **Ambient aurora**: four soft cobalt fields drift around the edges while the central reading area stays clear. The aurora brightens and moves faster while a task runs.
+- **Always-on rings**: the page perimeter, composer card, conversation column and both sidebars (when open) carry a slow matching light orbit.
+- **Header divider flow**: a thin cobalt comet sweeps the conversation header's bottom rule under the tabs, accelerating while the current task runs.
+- **Running state**: while the main-view session is running, every ring animates faster, shines brighter and becomes slightly wider; a faint light band falls through the conversation column.
+- **Tool ripples**: when a running tool call starts or finishes, a short ring leaves the composer. Only call ids (or names) are compared.
+- **Send ignition**: when the current session starts running, the composer flashes three bright rings and a cobalt wash, then a larger rocket lifts off from the send side, climbs all the way to the top of the viewport with an animated flame, and leaves a long glowing light trail.
+- **Completion afterglow and confetti**: when a turn closes with `completed`, a one-to-two second confetti burst launches from the composer and a two-to-three second edge afterglow washes over the page. Aborted, errored and max-token turns do not celebrate. The same turn never fires twice, and a short guard de-duplicates events across two mounted session views.
+- **Error flash**: a turn that closes with reason `error` dies into a single red ripple.
 - **Question prompt**: a pending DSH question card gets two fast cobalt comets and a stronger glow until the question can no longer be seen.
-- **Completion confetti**: when a turn closes with `completed`, a one-to-two second confetti burst launches from the composer. Aborted, errored and max-token turns do not fire. The same turn never fires twice, and a short guard de-duplicates events across two mounted session views.
-- **Reduced motion**: with `prefers-reduced-motion: reduce`, rotations stop, ring opacity is lowered and confetti is skipped.
+- **Aurora parallax**: a fine pointer gently shifts the aurora. There is no pointer glow, and the cursor shape, focus behavior and text caret are unchanged.
+- **Reduced motion**: with `prefers-reduced-motion: reduce`, rotations stop, the light band is hidden, and flash, ripple and confetti effects are skipped.
 
 ## Behaviour and privacy
 
-- No network requests, storage, cookies, telemetry or settings.
-- The page frame reads only the session list's running flags and main-view retention. The session effects read the current session's running flag and the last turn's status and end reason. Message text is never read.
-- No configuration is required. Enabling the bundle is enough; disabling or uninstalling it removes every registry entry, style and mounted effect.
-- The Host entry is a no-op. All effects live in the Client module and use only the public slot registry (`shell.overlay` and `conversation.composer.dock`).
+- No network requests, telemetry, cookies, browser storage, settings or user preferences are used.
+- The page frame reads only the session list's running flags and main-view retention. The session effects read the current session's running flag, the last turn's status and end reason, and the current running tool-call ids (or names). Message text, reasoning text, tool arguments and tool results are never read.
+- Disabling or uninstalling the bundle removes every registry entry, style and mounted effect.
+- The Host entry is an empty `apply`. All visual effects live in the Client module and use the public `shell.overlay` and `conversation.composer.dock` slots.
 
 ## Compatibility and limits
 
 - Declared for DSH `^0.3.0-rc.4`; tested on `0.3.0-rc.4`.
-- The rings are styled from current DSH DOM markers such as `data-composer-card`, `data-rightbar-col`, `data-sidebar-right-panel`, `data-rightbar-open` and `data-question-key`. Those markers are not a versioned public API, so a DSH upgrade may require selector updates. A missing marker simply makes that ring disappear.
-- The confetti canvas is mounted with a React portal to `document.body`, because the composer dock lives inside a clipped card and cannot host a fixed full-window canvas.
-- No per-user settings, sounds, persistence, background-session effects or external assets are provided.
+- The rings and beam are styled from current DSH DOM markers such as `data-composer-card`, `data-rightbar-col`, `data-sidebar-right-panel` and `data-question-key`. Those markers are not a versioned public API, so a DSH upgrade may require selector updates. A missing marker simply makes that ring disappear.
+- The confetti canvas and ritual rings are mounted with a React portal to `document.body`, because the composer dock lives inside a clipped card and cannot host a fixed full-window overlay.
+- There are no configurable cursor styles, speed or intensity sliders, sounds, per-session effect settings or background-session running effects.
 
 ## License
 

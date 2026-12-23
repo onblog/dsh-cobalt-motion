@@ -4,30 +4,35 @@
 
 # dsh-cobalt-motion · 钴蓝流光
 
-**Cobalt light rings, a powered-up running state and completion confetti for the DeepSeek Harness Web UI.**
+**Turn work into a light show: aurora, rings, ripples, ignition, afterglow and confetti for the DeepSeek Harness Web UI.**
 
 🇨🇳 <a href="README.zh-CN.md">中文</a> · 🇺🇸 English
 
-`dsh-cobalt-motion` 0.2.1 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
+`dsh-cobalt-motion` 0.3.0 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
 
-<img src="https://raw.githubusercontent.com/onblog/dsh-cobalt-motion/main/docs/images/cobalt-motion-en.png" alt="DeepSeek Harness Web UI with cobalt light rings and completion confetti" width="960">
+<img src="https://raw.githubusercontent.com/onblog/dsh-cobalt-motion/main/docs/images/cobalt-motion-en.png" alt="DeepSeek Harness Web UI with a cobalt aurora and light rings" width="960">
 
 </div>
 
 ---
 
-`dsh-cobalt-motion` is a small visual plugin for DeepSeek Harness. It adds slow cobalt light to the Web UI: the window frame, the composer card, the conversation column, and the sidebars. While a task is running, the glow speeds up; when a completed turn ends, a short confetti burst rises from the composer. There is nothing to configure.
+`dsh-cobalt-motion` turns the DeepSeek Harness Web UI into a living cobalt workspace. A slow aurora breathes around the page, rings orbit the composer and columns, each running tool call sends a ripple from the composer, sending a message ignites the field, and a completed turn leaves an afterglow under the confetti. The aurora shifts slightly with a fine pointer.
 
 ## Features
 
-- **Cobalt light frame**: a thin, slow light orbits the outer edge of the page.
-- **Always-on rings**: the composer, conversation column, and both sidebars (when open) carry a subtle matching ring.
-- **Running state**: when the current main-view session is running, the rings animate faster, shine brighter, and become slightly wider.
+- **Ambient aurora**: four soft cobalt fields drift around the edges while the reading area stays clear. The aurora accelerates and brightens during a task.
+- **Always-on rings**: the composer, conversation column, and both sidebars (when open) carry a slow matching ring; the page perimeter gets a cobalt orbit.
+- **Header divider flow**: a thin cobalt comet sweeps along the conversation header's bottom rule under the tabs; it speeds up and brightens during a running task.
+- **Running state**: when the current main-view session is running, the rings, aurora and page orbit animate faster and shine brighter, and a faint light band falls through the conversation column.
+- **Tool ripples**: a short ring leaves the composer whenever a running tool call starts or finishes. Only call ids (or names) are compared.
+- **Send ignition**: when a session starts running, three bright rings flash around the composer, a cobalt flash washes upward, and a larger rocket lifts off from the send side, climbs to the top of the viewport with an animated flame, and leaves a long glowing trail.
+- **Completion afterglow + confetti**: a successfully completed turn leaves a rising confetti burst and a two-to-three second edge afterglow. Aborted, failed and max-token turns do not celebrate.
+- **Error flash**: a turn that closes with reason `error` sends a single red ripple and fades.
 - **Attention ring**: a pending DSH question gets a faster two-comet ring and a stronger glow.
-- **Completion confetti**: only a turn that closes with reason `completed` launches a short burst; aborted, failed, and max-token turns do not.
-- **Reduced motion**: `prefers-reduced-motion: reduce` stops the ring animations and skips confetti.
-- **Local and private**: no network requests, storage, cookies, settings, or message-body access. It reads only session state and the last turn's end reason.
-- **Zero configuration**: enable it in Settings → Plugins; disabling or uninstalling it removes every effect.
+- **Aurora parallax**: a fine pointer gently shifts the aurora. There is no pointer glow, and the cursor shape, focus behavior and text caret are unchanged.
+- **Reduced motion**: `prefers-reduced-motion: reduce` stops rotations, hides the light band, and skips all flash/ripple/confetti effects.
+- **Local and private**: no network requests, telemetry, browser storage or cookies. It reads only session metadata through public slot props: running flags, the newest turn's status/end reason, and running tool-call ids. It never reads message text, reasoning text, tool arguments or tool results.
+- **Zero configuration**: enable Cobalt Motion in Settings → Plugins; there is no settings page. Disabling or uninstalling the bundle removes every effect.
 
 ## Requirements
 
@@ -69,25 +74,27 @@ dsh plugin --profile web remove dsh-cobalt-motion
 
 ## Usage
 
-- Open a conversation. The page-edge and column rings are always active while the plugin is enabled.
-- Send a message or run a task in the current main-view session. The rings switch to the running state until that session stops.
+- Open a conversation. The aurora, page-edge orbit and column rings are always active while the plugin is enabled.
+- Send a message or run a task in the current main-view session. The field switches to the running state: the rings accelerate, the aurora brightens, and the light band descends through the conversation column.
+- Each start or finish of a running tool call sends a ripple from the composer.
 - A running session in the background does not trigger the running state.
 - When a DSH question dialog is pending, its card gets the brighter double ring. The ring disappears with the dialog.
-- When a turn ends with `completed`, confetti rises from the composer for one to two seconds. The same turn never celebrates twice; a short guard also suppresses duplicate events from two mounted sessions.
-- With the system's **Reduce motion** preference enabled, rings do not rotate and no confetti is launched.
+- When a turn ends with `completed`, confetti rises from the composer and a cobalt afterglow washes around the page for a few seconds. The same turn never celebrates twice; a short guard also suppresses duplicate events from two mounted sessions.
+- A turn that ends with reason `error` answers with a short red ripple.
 
 ## Compatibility and design
 
-- Tested with DSH `0.3.0-rc.4`. The plugin relies on the current `shell.overlay` and `conversation.composer.dock` slots and on their standard `useSessions`, `useSession`, `useChat`, and `sessionId` props.
-- The rings are styled from DSH's current DOM markers (`data-composer-card`, `data-rightbar-col`, `data-sidebar-right-panel`, `data-rightbar-open`, `data-question-key`). These are not versioned public APIs, so a DSH upgrade may require selector updates; the plugin fails softly if a marker is absent.
-- The confetti canvas is mounted through a React portal to `document.body`, because the composer dock is inside a contained card and cannot host a fixed overlay.
-- The effects are transparent overlays over the Host's own surfaces, so the active light or dark DSH theme remains visible underneath.
-- No settings are stored. The Host half is a no-op `apply`; the Client module owns all three effects.
+- Tested with DSH `0.3.0-rc.4`. The plugin relies on the current `shell.overlay` and `conversation.composer.dock` slots and their standard props (`useSessions`, `useSession`, `useChat`, `sessionId`).
+- The rings and ripples are styled from DSH's current DOM markers (`data-composer-card`, `data-rightbar-col`, `data-sidebar-right-panel`, `data-question-key`). These are not versioned public APIs, so a DSH upgrade may require selector updates; the plugin fails softly if a marker is absent.
+- Tool ripples come from the `legacy.runningCalls` ids in the `useChat` snapshot. No message body is consulted.
+- The confetti canvas and ritual rings are mounted outside the clipped composer card. The aurora parallax uses transform-only tracking, capped to one animation frame at a time.
+- The effects are transparent overlays over the Host's own surfaces, so the active light or dark DSH theme remains visible underneath. The aurora derives its accent from `--dsw-alias-link`.
+- The Host half is an empty `apply`; the Client module owns all effects. No user preference is stored.
 
 ## Project layout
 
 ```text
-client.js             Client module: frame layer, rings, session state and confetti
+client.js             Client module: aurora, rings, ripples, ignition, afterglow and confetti
 index.js              Host entry (no-op; the Client module owns the effects)
 cordis.patch.yml      Bundle patch that inserts the plugin row
 locale/               Plugin metadata (title, description, detail path)
@@ -101,7 +108,7 @@ scripts/verify.mjs    Pre-publish consistency check
 ## Development
 
 ```bash
-npm test          # Node test runner: completion rules and session detection
+npm test          # Node test runner: completion rules, tool-call deltas and session detection
 npm run verify    # manifest / locale / detail / icon / screenshot / source checks
 npm run check     # both
 npm pack --dry-run
@@ -113,14 +120,14 @@ If you change the package name, update `name` in `package.json`, the `id` in the
 
 ## Not included
 
-- No color, speed, intensity, or sound settings.
-- No persistence or logging.
-- No effect for background sessions; the running state follows the main-view session only.
-- No external assets, services, or dependencies.
+- No configurable cursor styles, custom cursor upload, color picker, speed or intensity slider, or sound.
+- The aurora parallax follows a fine pointer only; effects follow the main-view session only.
+- No telemetry, network requests, browser storage or message-text access.
+- No per-session or per-workspace motion profiles.
 
 ## Third-party components
 
-None. The plugin uses the `react` and `react-dom` modules supplied by DSH's shared module table. All styles, canvas drawing, and the icon are part of this repository.
+None. The plugin uses the `react` and `react-dom` modules supplied by DSH's shared module table. All styles, canvas drawing and the icon are part of this repository.
 
 ## License
 

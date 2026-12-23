@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Cobalt Motion",
-    "description": "Cobalt light rings for the page, composer, conversation column and both sidebars; they speed up and brighten while a task runs. A pending question gets a brighter double ring, and a completed turn bursts confetti. Local only: no network, storage or settings. Respects reduced motion.",
+    "description": "Ambient cobalt aurora, orbiting light rings, tool-call ripples, send ignition, completion afterglow and confetti for the DSH Web UI. Local only: no network, storage or settings; reads only session metadata. Respects reduced motion.",
     "detail": "detail/DETAIL.md"
   }
 }

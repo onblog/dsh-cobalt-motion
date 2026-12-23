@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The latest `0.2.x` release receives security fixes.
+The latest `0.3.x` release receives security fixes.
 
 ## Reporting a vulnerability
 
@@ -10,13 +10,13 @@ Please use GitHub's **private vulnerability reporting** (Security → Report a v
 
 ## Security model
 
-`dsh-cobalt-motion` is a client-only visual decoration. It has no HTTP endpoint, network request, telemetry, cookie, storage or settings access.
+`dsh-cobalt-motion` is a client-only visual decoration. It has no HTTP endpoint, network request, telemetry, cookie, browser storage, settings page or external image asset.
 
-- It reads only session metadata through the public slot props: running flags, main-view retention, the newest turn's number/status/end reason and a session id. It never reads message bodies or text.
-- It renders only its own fixed-position elements, CSS and a canvas. All overlays are `pointer-events: none` and cannot intercept clicks.
+- It reads only session metadata through the public slot props: running flags, main-view retention, the newest turn's number/status/end reason, a session id and running tool-call ids (or names). It never reads message bodies, reasoning text, tool arguments or tool results.
+- It renders only its own fixed-position elements, CSS and a canvas. All overlays are `pointer-events: none` and cannot intercept clicks. It does not change the mouse cursor.
 - It uses the `react` and `react-dom` modules supplied by DSH's shared module table; it does not load remote scripts, styles or images.
 - DOM selectors target the current DSH Web UI and are not a versioned public API. If a marker is absent, that effect quietly does not render; no user data is exposed.
-- The Host entry is an empty `apply`. The bundle adds no server-side route or privileged capability.
+- The Host entry is an empty `apply`. The bundle adds no server-side route, config field or privileged capability.
 
 ## Dependencies
 

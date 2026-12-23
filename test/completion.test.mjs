@@ -15,7 +15,13 @@ const sandbox = {
   performance: { now: () => 0 },
 }
 vm.createContext(sandbox)
-const { advanceCompletion, readLastTurn, isMainRunning } = vm.runInContext(source, sandbox)
+const {
+  advanceCompletion,
+  readLastTurn,
+  isMainRunning,
+  readRunningCalls,
+  diffRunningCalls,
+} = vm.runInContext(source, sandbox)
 const idle = () => ({ running: false, baseline: null, opened: null, celebratedTurn: null })
 
 test('readLastTurn reads the newest turn and its end reason', () => {
@@ -81,4 +87,30 @@ test('engine state follows the main-view session only', () => {
   assert.equal(isMainRunning({ byId: { a: { running: true, retainedBy: { mainView: 1 } } } }), true)
   assert.equal(isMainRunning({ byId: { a: { running: true, retainedBy: { sidebar: 1 } } } }), false)
   assert.equal(isMainRunning({ byId: { a: { running: false, retainedBy: { mainView: 1 } } } }), false)
+})
+
+test('completion outcome distinguishes error and is emitted once', () => {
+  let result = advanceCompletion(idle(), true, '9|open|')
+  result = advanceCompletion(result.state, false, '9|closed|error')
+  assert.equal(result.celebrate, false)
+  assert.equal(result.outcome, 'error')
+  result = advanceCompletion(result.state, false, '9|closed|error')
+  assert.equal(result.outcome, null)
+})
+
+test('running tool calls produce start and finish deltas without message text', () => {
+  const chat = {
+    legacy: {
+      runningCalls: [
+        { callId: 'call-a', name: 'read' },
+        { callId: 'call-b', name: 'grep' },
+      ],
+    },
+  }
+  const first = readRunningCalls(chat)
+  const second = readRunningCalls({ legacy: { runningCalls: [{ callId: 'call-b' }, { callId: 'call-c' }] } })
+  assert.equal(JSON.stringify(diffRunningCalls(first, second)), JSON.stringify({ started: ['call-c'], finished: ['call-a'] }))
+  assert.equal(JSON.stringify(diffRunningCalls('', '')), JSON.stringify({ started: [], finished: [] }))
+  assert.equal(readRunningCalls({ legacy: { runningCalls: [] } }), '')
+  assert.equal(readRunningCalls(undefined), '')
 })
