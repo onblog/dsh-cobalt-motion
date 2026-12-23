@@ -7,6 +7,7 @@ Cobalt Motion is a small, local-only motion layer for the DeepSeek Harness Web U
 - **Ambient aurora**: four soft cobalt fields drift around the edges while the central reading area stays clear. The aurora brightens and moves faster while a task runs.
 - **Always-on rings**: the page perimeter, composer card, conversation column and both sidebars (when open) carry a slow matching light orbit.
 - **Header divider flow**: a thin cobalt comet sweeps the conversation header's bottom rule under the tabs, accelerating while the current task runs.
+- **Colorful left sidebar**: a color-only CSS pass gives the left-sidebar panel and control icons a repeating chart-inspired eight-color palette for any number of entries, the whale mark a cyan tint, the DeepSeek HARNESS wordmark a cyan-to-violet gradient and the New Session button a cobalt-to-violet gradient. No sidebar markup or layout changes.
 - **Running state**: while the main-view session is running, every ring animates faster, shines brighter and becomes slightly wider; a faint light band falls through the conversation column.
 - **Tool ripples**: when a running tool call starts or finishes, a short ring leaves the composer. Only call ids (or names) are compared.
 - **Send ignition**: when the current session starts running, the composer flashes three bright rings and a cobalt wash, then a larger rocket lifts off from the send side, climbs all the way to the top of the viewport with an animated flame, and leaves a long glowing light trail.

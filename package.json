@@ -1,6 +1,6 @@
 {
   "name": "dsh-cobalt-motion",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Cobalt motion for the DeepSeek Harness Web UI: aurora, rings, tool ripples, ignition, afterglow and confetti.",
   "license": "AGPL-3.0-only",
   "author": {

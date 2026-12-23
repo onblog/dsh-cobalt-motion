@@ -573,6 +573,65 @@ html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) >
   animation-duration: 1.8s;
 }
 
+/* Color-only sidebar accents, using the palette of the context statistics charts. */
+.pI_x6G_sidebarCol {
+  --cm-sidebar-blue: #5b9cff;
+  --cm-sidebar-teal: #2dd4bf;
+  --cm-sidebar-amber: #fbbf24;
+  --cm-sidebar-violet: #a78bfa;
+  --cm-sidebar-orange: #fb923c;
+  --cm-sidebar-emerald: #34d399;
+  --cm-sidebar-pink: #f472b6;
+  --cm-sidebar-sky: #38bdf8;
+}
+/* The new-session button gets a cobalt-to-violet fill. */
+.pI_x6G_sidebarCol .hHd-Xa_newSession {
+  background: linear-gradient(110deg, #2b50c9 0%, #5148e5 52%, #7c3aed 100%) !important;
+  border-color: rgba(165, 180, 252, .55) !important;
+  color: #f8fbff !important;
+  box-shadow: 0 7px 22px rgba(79, 70, 229, .32), 0 0 18px rgba(56, 189, 248, .18), inset 0 1px 0 rgba(255, 255, 255, .2) !important;
+}
+.pI_x6G_sidebarCol .hHd-Xa_newSession:hover { filter: brightness(1.08) saturate(1.06); }
+.pI_x6G_sidebarCol .hHd-Xa_newSession svg[data-icon="dsw-icon-new-chat-outline-medium"] { color: #fef08a !important; filter: drop-shadow(0 0 6px rgba(253, 224, 71, .55)); }
+.pI_x6G_sidebarCol .hHd-Xa_newSessionShortcut { color: #e0f2fe !important; }
+
+/* The wordmark gets a cyan-to-violet tint from the mark to the HARNESS badge. */
+.pI_x6G_sidebarCol .hHd-Xa_brand { color: #7dd3fc !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandMark svg path,
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg g[clip-path*="whale-clip"] path { fill: #22d3ee !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg > path:nth-of-type(1) { fill: #60a5fa !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg > path:nth-of-type(2) { fill: #22d3ee !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg > path:nth-of-type(3) { fill: #38bdf8 !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg > path:nth-of-type(4) { fill: #60a5fa !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg > path:nth-of-type(5) { fill: #818cf8 !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg > path:nth-of-type(6) { fill: #a78bfa !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg > path:nth-of-type(7) { fill: #a78bfa !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg > path:nth-of-type(8) { fill: #c084fc !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg > path:nth-of-type(9) { fill: #c084fc !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg > rect { fill: #7c3aed !important; }
+.pI_x6G_sidebarCol .hHd-Xa_brandName svg g[clip-path*="badge-clip"] path { fill: #f5f3ff !important; }
+
+/* The 8-color palette array repeats with a modulo so any number of entries stays colorful. */
+.pI_x6G_sidebarCol .hHd-Xa_panelList > :nth-child(8n + 1) .hHd-Xa_panelGlyph { color: var(--cm-sidebar-blue) !important; }
+.pI_x6G_sidebarCol .hHd-Xa_panelList > :nth-child(8n + 2) .hHd-Xa_panelGlyph { color: var(--cm-sidebar-teal) !important; }
+.pI_x6G_sidebarCol .hHd-Xa_panelList > :nth-child(8n + 3) .hHd-Xa_panelGlyph { color: var(--cm-sidebar-amber) !important; }
+.pI_x6G_sidebarCol .hHd-Xa_panelList > :nth-child(8n + 4) .hHd-Xa_panelGlyph { color: var(--cm-sidebar-violet) !important; }
+.pI_x6G_sidebarCol .hHd-Xa_panelList > :nth-child(8n + 5) .hHd-Xa_panelGlyph { color: var(--cm-sidebar-orange) !important; }
+.pI_x6G_sidebarCol .hHd-Xa_panelList > :nth-child(8n + 6) .hHd-Xa_panelGlyph { color: var(--cm-sidebar-emerald) !important; }
+.pI_x6G_sidebarCol .hHd-Xa_panelList > :nth-child(8n + 7) .hHd-Xa_panelGlyph { color: var(--cm-sidebar-pink) !important; }
+.pI_x6G_sidebarCol .hHd-Xa_panelList > :nth-child(8n + 8) .hHd-Xa_panelGlyph { color: var(--cm-sidebar-sky) !important; }
+.pI_x6G_sidebarCol .hHd-Xa_panelGlyph svg { filter: drop-shadow(0 0 5px color-mix(in srgb, currentColor 42%, transparent)); }
+
+/* Remaining sidebar controls inherit the same bright accent set. */
+.pI_x6G_sidebarCol svg[data-icon="dsw-icon-panel-left-outline-regular"] { color: var(--cm-sidebar-blue) !important; }
+.pI_x6G_sidebarCol svg[data-icon="dsw-icon-search-outline-regular"] { color: var(--cm-sidebar-amber) !important; }
+.pI_x6G_sidebarCol svg[data-icon="dsw-icon-sliders-two-outline-regular"] { color: var(--cm-sidebar-violet) !important; }
+.pI_x6G_sidebarCol svg[data-icon="dsw-icon-project-add-outline-regular"] { color: var(--cm-sidebar-emerald) !important; }
+.pI_x6G_sidebarCol svg[data-icon="dsw-icon-folder-open-regular"] { color: var(--cm-sidebar-amber) !important; }
+.pI_x6G_sidebarCol svg[data-icon="dsw-icon-clock-outline-regular"] { color: var(--cm-sidebar-amber) !important; }
+.pI_x6G_sidebarCol svg[data-icon="dsw-icon-pin-fill-regular"] { color: #93c5fd !important; }
+.pI_x6G_sidebarCol svg[data-icon="dsw-icon-ellipsis-outline-medium"] { color: #c084fc !important; }
+
 @media (prefers-reduced-motion: reduce) {
   .cm-frame-rotor { animation: none; opacity: 0.35; }
   :where([data-composer-card])::before,

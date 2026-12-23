@@ -8,7 +8,7 @@
 
 🇨🇳 中文 · 🇺🇸 <a href="README.md">English</a>
 
-`dsh-cobalt-motion` 0.3.0 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
+`dsh-cobalt-motion` 0.3.1 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
 
 <img src="https://raw.githubusercontent.com/onblog/dsh-cobalt-motion/main/docs/images/cobalt-motion-zh.png" alt="带钴蓝极光与光环的 DeepSeek Harness Web 界面" width="960">
 
@@ -23,6 +23,7 @@
 - **常驻极光**：四团柔和的钴蓝光在页面四周缓慢漂移，中央阅读区保持干净；任务运行时极光会加速并变亮。
 - **常驻光环**：输入区、对话列和两侧边栏（打开时）都有匹配的流光环，页面外缘还有一圈钴蓝轨道光。
 - **对话顶部分割线流光**：一条细钴蓝彗光沿对话头部标签栏下方的分割线扫过；运行任务时加速并变亮。
+- **彩色左侧栏**：纯 CSS 给左侧栏的入口与控制图标套用上下文统计图同款八色色盘（入口数量随意，颜色循环使用），鲸鱼标志与 DeepSeek HARNESS 字样变成青到紫的渐变，「新会话」按钮改成钴蓝到紫色渐变；左侧栏 HTML 结构不变。
 - **运行态**：当前主视图会话运行时，光环、极光和页面轨道都更快更亮，一条淡淡的光带沿对话列下落。
 - **工具涟漪**：运行中的工具调用开始或结束时，输入区向外荡出一圈短暂的涟漪；只比较 call id（或名称）。
 - **发送点火**：会话开始运行时，输入区连续闪出三圈亮光环、亮起钴蓝闪光，一枚更大的火箭从发送侧升空，拖着动画火焰与长光迹，一路飞到视口顶部。

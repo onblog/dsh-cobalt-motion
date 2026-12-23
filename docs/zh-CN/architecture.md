@@ -37,6 +37,7 @@
   - portal 形式的 `.cm-ritual` 光环，用于点火、完成、报错和工具涟漪，以及完成时的 `.cm-ritual-wash` 余辉。点火会额外加一圈延迟光环、一层钴蓝闪光，以及一枚从发送侧升空的 56 px 内联 SVG `.cm-rocket`；它的 `.cm-rocket-trail` 使用按输入区到视口顶部测出的 `--cm-rocket-rise`，让火焰与长光迹一路升到视口顶部。
 - 运行态由覆盖层上的 `data-cm-power` 表示，`html:has(...)` 选择器让光环与极光加速、变亮、加宽。
 - 对话头部（`header[data-window-drag]:has([data-conversation-tabs])`）的 `::after` 是一条 2px 线性渐变彗光，用 `cm-divider-flow` 沿原有底部分割线扫过；静止时 7.5s，`data-cm-power` 下 3.2s，减少动态效果时隐藏。
+- 一块纯 CSS 的 `.pI_x6G_sidebarCol` 规则为左侧栏换色：用 `:nth-child(8n + i)` 的循环规则给全局面板图标套八色调色板（入口数量随意，颜色循环），用 `data-icon` 给工作区控制补色，按字形给 DeepSeek HARNESS 的 SVG 上色，并给 `.hHd-Xa_newSession` 一个蓝紫渐变。只改颜色、fill、border、shadow 与 filter，不新增 DOM 或元数据。
 - 强调色来自 Host 的 `--dsw-alias-link` token，并带钴蓝 fallback。原有光环渐变仍是钴蓝。
 - 撒花是一个 `position: fixed` 的 `<canvas>`，通过 `ReactDOM.createPortal(..., document.body)` 挂到文档 body。它使用 `requestAnimationFrame`，设备像素比最多取 2，最长运行 2.8 秒。
 - `prefers-reduced-motion: reduce` 会关闭光环/极光旋转、隐藏光带，并跳过所有闪回、涟漪与撒花流程。

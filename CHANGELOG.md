@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-23
+
+### Added
+
+- Color-only left-sidebar accents: a repeating eight-color chart palette for any number of panel entries, a tinted DeepSeek HARNESS wordmark and a cobalt-to-violet New Session button. The sidebar markup is unchanged.
+
+### Compatibility
+
+- Targets DSH `^0.3.0-rc.4`; tested on `0.3.0-rc.4`.
+
 ## [0.3.0] - 2026-12-23
 
 ### Added

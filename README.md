@@ -8,7 +8,7 @@
 
 🇨🇳 <a href="README.zh-CN.md">中文</a> · 🇺🇸 English
 
-`dsh-cobalt-motion` 0.3.0 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
+`dsh-cobalt-motion` 0.3.1 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
 
 <img src="https://raw.githubusercontent.com/onblog/dsh-cobalt-motion/main/docs/images/cobalt-motion-en.png" alt="DeepSeek Harness Web UI with a cobalt aurora and light rings" width="960">
 
@@ -23,6 +23,7 @@
 - **Ambient aurora**: four soft cobalt fields drift around the edges while the reading area stays clear. The aurora accelerates and brightens during a task.
 - **Always-on rings**: the composer, conversation column, and both sidebars (when open) carry a slow matching ring; the page perimeter gets a cobalt orbit.
 - **Header divider flow**: a thin cobalt comet sweeps along the conversation header's bottom rule under the tabs; it speeds up and brightens during a running task.
+- **Colorful left sidebar**: color-only CSS accents map the panel and control icons to a repeating eight-color context-chart palette (any number of entries cycles), tint the whale and DeepSeek HARNESS wordmark cyan-to-violet, and give the New Session button a cobalt-to-violet gradient. The sidebar markup is unchanged.
 - **Running state**: when the current main-view session is running, the rings, aurora and page orbit animate faster and shine brighter, and a faint light band falls through the conversation column.
 - **Tool ripples**: a short ring leaves the composer whenever a running tool call starts or finishes. Only call ids (or names) are compared.
 - **Send ignition**: when a session starts running, three bright rings flash around the composer, a cobalt flash washes upward, and a larger rocket lifts off from the send side, climbs to the top of the viewport with an animated flame, and leaves a long glowing trail.
