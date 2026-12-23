@@ -10,7 +10,7 @@
 
 `dsh-cobalt-motion` 0.3.1 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
 
-<img src="https://raw.githubusercontent.com/onblog/dsh-cobalt-motion/main/docs/images/cobalt-motion-en.png" alt="DeepSeek Harness Web UI with a cobalt aurora and light rings" width="960">
+<img src="https://raw.githubusercontent.com/onblog/dsh-cobalt-motion/main/docs/images/cobalt-motion-en.png" alt="DeepSeek Harness Web UI with a cobalt aurora, light rings and colorful left sidebar" width="960">
 
 </div>
 
