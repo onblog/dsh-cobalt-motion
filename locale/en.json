@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Cobalt Motion",
+    "description": "Cobalt light rings for the page, composer, conversation column and both sidebars; they speed up and brighten while a task runs. A pending question gets a brighter double ring, and a completed turn bursts confetti. Local only: no network, storage or settings. Respects reduced motion.",
+    "detail": "detail/DETAIL.md"
+  }
+}

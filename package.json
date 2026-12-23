@@ -1,0 +1,92 @@
+{
+  "name": "dsh-cobalt-motion",
+  "version": "0.2.1",
+  "description": "Cobalt light rings, a powered-up running state and completion confetti for the DeepSeek Harness Web UI.",
+  "license": "AGPL-3.0-only",
+  "author": {
+    "name": "Martin",
+    "email": "onblog@users.noreply.github.com",
+    "url": "https://github.com/onblog"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale",
+    "detail",
+    "docs",
+    "screenshots.json",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "verify": "node scripts/verify.mjs",
+    "check": "npm test && npm run verify",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "ui",
+    "animation",
+    "cobalt",
+    "motion",
+    "confetti"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "displayName": "钴蓝流光 · Cobalt Motion",
+    "description": "为 DSH Web UI 添加钴蓝流光边框、运行态加速、提问强调与完成撒花。",
+    "homepage": "https://github.com/onblog/dsh-cobalt-motion",
+    "repository": "https://github.com/onblog/dsh-cobalt-motion",
+    "engines": {
+      "dsh": "^0.3.0-rc.4"
+    },
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/onblog/dsh-cobalt-motion.git"
+  },
+  "homepage": "https://github.com/onblog/dsh-cobalt-motion",
+  "bugs": {
+    "url": "https://github.com/onblog/dsh-cobalt-motion/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
