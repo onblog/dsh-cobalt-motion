@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.3.4] - 2026-12-24
+
+### Changed
+
+- Add a 10-second motion budget for continuous ambient effects during a running task. After the budget, the scene settles to its static gradients while the task keeps running; short ignition, tool-ripple, completion and error effects still play. The budget resets when the run ends.
+- Also pause motion when the browser window loses focus, not only when its tab is hidden.
+
 ## [0.3.3] - 2026-12-24
 
 ### Changed

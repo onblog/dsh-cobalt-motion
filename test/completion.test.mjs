@@ -116,13 +116,16 @@ test('running tool calls produce start and finish deltas without message text', 
 })
 
 test('perpetual motion is power-gated and the ring repaint animation is stepped', () => {
-  assert.ok(source.includes("html.cm-motion-powered:not(.cm-motion-hidden) { --cm-motion-play: running; }"))
+  assert.ok(source.includes('html.cm-motion-powered:not(.cm-motion-hidden):not(.cm-motion-settled) { --cm-motion-play: running; }'))
   assert.ok(source.includes('animation: cm-ring-orbit 16s steps(110, end) infinite;'))
   assert.ok(source.includes('animation: cm-ring-orbit 1.15s steps(24, end) infinite;'))
   assert.ok(source.includes('animation-timing-function: steps(48, end);'))
   assert.ok(source.includes('offset-path: border-box;'))
   assert.ok(!source.includes('html:has(.cm-frame-layer[data-cm-power])'))
   assert.equal((source.match(/h\('style', null, CSS\)/g) || []).length, 1)
+  assert.ok(source.includes('const MOTION_BUDGET_MS = 10000'))
+  assert.ok(source.includes("root.classList.add('cm-motion-settled')"))
+  assert.ok(source.includes('document.hasFocus()'))
 })
 
 test('aurora parallax writes to the ambient element rather than the whole overlay subtree', () => {

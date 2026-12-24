@@ -35,7 +35,7 @@
   - 一个 pointer 监听器只在 `.cm-ambient` 上写入两个无单位的视差自定义属性，每帧最多更新一次；它不修改 `cursor`，也不绘制鼠标光晕；
   - 对话列上的 `::before` 光带，只在覆盖层带 `data-cm-power` 时存在；
   - portal 形式的 `.cm-ritual` 光环，用于点火、完成、报错和工具涟漪，以及完成时的 `.cm-ritual-wash` 余辉。点火会额外加一圈延迟光环、一层钴蓝闪光，以及一枚从发送侧升空的 56 px 内联 SVG `.cm-rocket`；它的 `.cm-rocket-trail` 使用按输入区到视口顶部测出的 `--cm-rocket-rise`，让火焰与长光迹一路升到视口顶部。
-- 运行态由覆盖层上的 `data-cm-power` 表示，并镜像到 `html.cm-motion-powered`；`document.visibilityState` 镜像到 `html.cm-motion-hidden`。两边共用 `--cm-motion-play` 自定义属性：只有主任务运行且标签页可见时，持续动画才运行；静止时保留静态渐变，并清掉极光的 `will-change` 提示。
+- 运行态由覆盖层上的 `data-cm-power` 表示，并镜像到 `html.cm-motion-powered`；`document.hidden` 与窗口失焦镜像到 `html.cm-motion-hidden`。运行态持续 10 秒后由定时器加上 `html.cm-motion-settled`（任务结束时清除），长任务只剩静态渐变和短时小效果。以上状态共用 `--cm-motion-play` 自定义属性：只有主任务运行、窗口可见且聚焦、并且预算未用完时，持续动画才运行；静止时保留静态渐变，并清掉极光的 `will-change` 提示。
 - 光环渐变仍与矩形遮罩对齐：直接旋转带遮罩的伪元素会把整个边框一起转歪。这里改为只在运行态用 `steps(...)` 步进注册的 `--cm-ring-angle`，约 20 fps（列环 5.5s / 110 步，输入区环 2.4s / 48 步，提问环 1.15s / 24 步）。这样避免每帧重新计算样式和重绘渐变，同时保留环的几何形状。
 - 页面外缘轨道改为一颗 140 px 的径向光珠。`.cm-frame-rotor` 通过 `offset-path: border-box` 与 `offset-distance` 沿视口边缘移动，替代 160vmax 的旋转锥形层；空闲时停在 68% 处。
 - 对话头部（`header[data-window-drag]:has([data-conversation-tabs])`）的 `::after` 是一条 2px 线性渐变彗光，用 `cm-divider-flow` 沿原有底部分割线扫过；唤醒时 7.5s，运行时 3.2s，静止时只留淡静态光带，减少动态效果时隐藏。

@@ -9,6 +9,7 @@
 
 (function () {
 const TOOL_SEPARATOR = '\u001f'
+const MOTION_BUDGET_MS = 10000
 
 function readLastTurn(chat) {
   const order = chat && chat.timeline && chat.timeline.turnOrder
@@ -627,7 +628,7 @@ html.cm-motion-powered :where(div:has(> [data-rightbar-col]) > div:has(+ [data-r
 .pI_x6G_sidebarCol svg[data-icon="dsw-icon-ellipsis-outline-medium"] { color: #c084fc !important; }
 
 /* Perpetual motion is opt-in: run only while the main task is active and the tab is visible. */
-html.cm-motion-powered:not(.cm-motion-hidden) { --cm-motion-play: running; }
+html.cm-motion-powered:not(.cm-motion-hidden):not(.cm-motion-settled) { --cm-motion-play: running; }
 .cm-aurora,
 .cm-frame-rotor,
 :where([data-composer-card])::before,
@@ -647,7 +648,9 @@ html:not(.cm-motion-powered) header[data-window-drag]:has([data-conversation-tab
   opacity: .45;
 }
 html:not(.cm-motion-powered) .cm-ambient,
-html:not(.cm-motion-powered) .cm-aurora { will-change: auto; }
+html:not(.cm-motion-powered) .cm-aurora,
+html.cm-motion-settled .cm-ambient,
+html.cm-motion-settled .cm-aurora { will-change: auto; }
 html.cm-motion-hidden [data-question-key] > section::after { animation-play-state: paused; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -683,16 +686,27 @@ html.cm-motion-hidden [data-question-key] > section::after { animation-play-stat
       React.useEffect(() => {
         const root = document.documentElement
         root.classList.toggle('cm-motion-powered', Boolean(powered))
-        return () => root.classList.remove('cm-motion-powered')
+        root.classList.remove('cm-motion-settled')
+        if (!powered) return undefined
+        const timer = window.setTimeout(() => root.classList.add('cm-motion-settled'), MOTION_BUDGET_MS)
+        return () => {
+          window.clearTimeout(timer)
+          root.classList.remove('cm-motion-powered')
+          root.classList.remove('cm-motion-settled')
+        }
       }, [powered])
 
       React.useEffect(() => {
         const root = document.documentElement
-        const syncVisibility = () => root.classList.toggle('cm-motion-hidden', document.hidden)
+        const syncVisibility = () => root.classList.toggle('cm-motion-hidden', document.hidden || !document.hasFocus())
         syncVisibility()
         document.addEventListener('visibilitychange', syncVisibility)
+        window.addEventListener('blur', syncVisibility)
+        window.addEventListener('focus', syncVisibility)
         return () => {
           document.removeEventListener('visibilitychange', syncVisibility)
+          window.removeEventListener('blur', syncVisibility)
+          window.removeEventListener('focus', syncVisibility)
           root.classList.remove('cm-motion-hidden')
         }
       }, [])
