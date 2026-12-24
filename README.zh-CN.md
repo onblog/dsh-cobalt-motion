@@ -8,7 +8,7 @@
 
 🇨🇳 中文 · 🇺🇸 <a href="README.md">English</a>
 
-`dsh-cobalt-motion` 0.3.1 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
+`dsh-cobalt-motion` 0.3.2 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
 
 <img src="https://raw.githubusercontent.com/onblog/dsh-cobalt-motion/main/docs/images/cobalt-motion-zh.png" alt="带钴蓝极光、光环与彩色左侧栏的 DeepSeek Harness Web 界面" width="960">
 

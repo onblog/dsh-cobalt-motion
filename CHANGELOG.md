@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.3.2] - 2026-12-24
+
+### Changed
+
+- Re-release of 0.3.1 as 0.3.2 for npm mirror synchronization, with the refreshed English and Chinese README screenshots. No runtime behavior changes.
+
+### Compatibility
+
+- Targets DSH `^0.3.0-rc.4`; tested on `0.3.0-rc.4`.
+
 ## [0.3.1] - 2026-12-23
 
 ### Added
