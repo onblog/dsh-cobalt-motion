@@ -4,11 +4,12 @@ Cobalt Motion is a small, local-only motion layer for the DeepSeek Harness Web U
 
 ## What you see
 
-- **Ambient aurora**: four soft cobalt fields drift around the edges while the central reading area stays clear. The aurora brightens and moves faster while a task runs.
-- **Always-on rings**: the page perimeter, composer card, conversation column and both sidebars (when open) carry a slow matching light orbit.
-- **Header divider flow**: a thin cobalt comet sweeps the conversation header's bottom rule under the tabs, accelerating while the current task runs.
+- **Ambient aurora**: four soft cobalt fields frame the central reading area. They are static at rest and brighten and move faster while a task runs.
+- **Rings and orbit**: the page perimeter, composer card, conversation column and both sidebars (when open) carry a matching light edge. The edge is static at rest; when the main task runs in a visible tab, the rings rotate and a small glow bead travels the page perimeter.
+- **Header divider flow**: a thin cobalt comet sweeps the conversation header's bottom rule under the tabs while the current task runs; at rest the rule keeps a faint static glow.
 - **Colorful left sidebar**: a color-only CSS pass gives the left-sidebar panel and control icons a repeating chart-inspired eight-color palette for any number of entries, the whale mark a cyan tint, the DeepSeek HARNESS wordmark a cyan-to-violet gradient and the New Session button a cobalt-to-violet gradient. No sidebar markup or layout changes.
 - **Running state**: while the main-view session is running, every ring animates faster, shines brighter and becomes slightly wider; a faint light band falls through the conversation column.
+- **Idle pause**: perpetual motion stops while the main view is idle or the tab is hidden, leaving static gradients behind. Active ring updates are stepped to about 20 fps, and the page perimeter is a glow bead rather than a rotating full-screen cone layer.
 - **Tool ripples**: when a running tool call starts or finishes, a short ring leaves the composer. Only call ids (or names) are compared.
 - **Send ignition**: when the current session starts running, the composer flashes three bright rings and a cobalt wash, then a larger rocket lifts off from the send side, climbs all the way to the top of the viewport with an animated flame, and leaves a long glowing light trail.
 - **Completion afterglow and confetti**: when a turn closes with `completed`, a one-to-two second confetti burst launches from the composer and a two-to-three second edge afterglow washes over the page. Aborted, errored and max-token turns do not celebrate. The same turn never fires twice, and a short guard de-duplicates events across two mounted session views.

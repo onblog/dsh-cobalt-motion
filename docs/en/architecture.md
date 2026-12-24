@@ -9,7 +9,7 @@
 
 | Slot | Component | Inputs | Responsibility |
 | --- | --- | --- | --- |
-| `shell.overlay` | `PageFrame` | `useSessions(isMainRunning)` | Render the aurora, aurora parallax, page-edge orbit, rings, shared `<style>` block and running-state attribute. |
+| `shell.overlay` | `PageFrame` | `useSessions(isMainRunning)` | Render the aurora, aurora parallax, page-edge orbit, rings, the single `<style>` block and running-state attribute. |
 | `conversation.composer.dock` | `SessionEffects` | `useSession`, `useChat`, `sessionId` | Track the active turn and tool calls; render confetti, ignition/afterglow/error and tool-ripple portals. |
 
 `PageFrame` uses only the main-view session list state. `SessionEffects` is mounted once per session view and keeps its own completion, ritual and ripple state in refs and React state.
@@ -30,16 +30,18 @@
 
 ## Visual layer
 
-- The CSS is emitted as a `<style>` element inside each slot component, so unloading the plugin removes it. It retains the previous rings and adds:
-  - `.cm-ambient` with four animated `.cm-aurora` fields masked away from the reading center;
-  - a pointer listener that writes only two unitless parallax custom properties on the layer, replacing them at most once per animation frame;
+- The CSS is emitted once as a `<style>` element inside `PageFrame`, so unloading the plugin removes it. It retains the previous rings and adds:
+  - `.cm-ambient` with four `.cm-aurora` fields masked away from the reading center; their drift is paused at rest;
+  - a pointer listener that writes only two unitless parallax custom properties on `.cm-ambient`, replacing them at most once per animation frame;
   - a `::before` light band on the conversation column, present only while the overlay has `data-cm-power`;
   - portal-based `.cm-ritual` rings for ignition, completion, error and tool ripples, and a completion `.cm-ritual-wash` afterglow. Ignition adds a third delayed ring, a cobalt wash and a 56 px inline-SVG `.cm-rocket` launched from the send side. Its `.cm-rocket-trail` uses the `--cm-rocket-rise` value measured from the composer to the top of the viewport, so the flame and trail climb the full window height.
-- The running state is represented by `data-cm-power` on the overlay layer; `html:has(...)` selectors speed up, brighten and widen the rings and aurora.
-- The conversation header (`header[data-window-drag]:has([data-conversation-tabs])`) gets an `::after` comet: a masked 2px linear-gradient sliver animates with `cm-divider-flow` along the existing bottom rule. It is 7.5s at rest and 3.2s under `data-cm-power`, and is removed under reduced motion.
+- The running state is represented by `data-cm-power` on the overlay layer and mirrored to `html.cm-motion-powered`; `document.visibilityState` mirrors `html.cm-motion-hidden`. A shared `--cm-motion-play` custom property pauses every perpetual animation unless the main task runs and the tab is visible. Static gradients remain at rest, and the idle state clears animated `will-change` hints on the aurora.
+- Ring gradients remain aligned to their rectangular masks: rotating the masked pseudo itself would rotate the frame. Instead the registered `--cm-ring-angle` is advanced with `steps(...)` only while awake, at about 20 fps (110 steps for the 5.5s column rings, 48 for the 2.4s composer ring, 24 for the 1.15s question ring). This removes per-frame style and gradient repaints without changing the ring geometry.
+- The page-edge orbit is a 140 px radial glow bead. `.cm-frame-rotor` travels the viewport border with `offset-path: border-box` and animated `offset-distance`, replacing the 160vmax rotating conic layer; it rests at 68% while idle.
+- The conversation header (`header[data-window-drag]:has([data-conversation-tabs])`) gets an `::after` comet: a masked 2px linear-gradient sliver animates with `cm-divider-flow` along the existing bottom rule. It is 7.5s when awake, 3.2s while powered, leaves a faint static line at rest, and is hidden under reduced motion.
 - A CSS-only `.pI_x6G_sidebarCol` block recolors the left sidebar: an eight-color chart palette for the global-panel glyphs via repeating `:nth-child(8n + i)` rules (any number of entries cycles), additional `data-icon` accents for workspace controls, per-glyph fills for the DeepSeek HARNESS SVG, and a blue-to-violet gradient on `.hHd-Xa_newSession`. It only sets colors, fills, borders, shadows and filters; it adds no DOM or metadata.
 - Accent colors derive from the Host's `--dsw-alias-link` token, with a cobalt fallback. The existing ring gradients remain cobalt.
-- Confetti is a `<canvas>` fixed to the viewport via `ReactDOM.createPortal(..., document.body)`. It uses `requestAnimationFrame`, a device-pixel-ratio cap of 2, and stops after at most 2.8 seconds.
+- Confetti is a `<canvas>` fixed to the viewport via `ReactDOM.createPortal(..., document.body)`. It uses `requestAnimationFrame`, caps the device pixel ratio at 1.5, draws 48–80 particles, and stops after at most 2.3 seconds.
 - `prefers-reduced-motion: reduce` disables ring/aurora rotation, hides the light band, and skips all flash, ripple and confetti paths.
 
 ## Privacy and failure boundaries

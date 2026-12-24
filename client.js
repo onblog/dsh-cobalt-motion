@@ -121,7 +121,7 @@ window.__ModuleLoader__.load({
     const CSS = `
 @property --cm-ring-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
-@keyframes cm-page-orbit { to { transform: rotate(360deg); } }
+@keyframes cm-page-orbit { to { offset-distance: 100%; } }
 @keyframes cm-ring-orbit { to { --cm-ring-angle: 360deg; } }
 @keyframes cm-aurora-a {
   0% { transform: translate3d(-5%, -5%, 0) scale(.94) rotate(0deg); }
@@ -275,26 +275,19 @@ window.__ModuleLoader__.load({
 }
 .cm-frame-rotor {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 160vmax;
-  height: 160vmax;
-  margin: -80vmax 0 0 -80vmax;
+  left: 0;
+  top: 0;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
   pointer-events: none;
-  background: conic-gradient(
-    rgba(56, 189, 248, 0) 0deg,
-    rgba(56, 189, 248, 0) 44deg,
-    rgba(96, 165, 250, 0.24) 62deg,
-    #38bdf8 78deg,
-    #7dd3fc 84deg,
-    #2563eb 92deg,
-    rgba(37, 99, 235, 0.18) 104deg,
-    rgba(37, 99, 235, 0) 122deg,
-    rgba(37, 99, 235, 0) 360deg
-  );
-  opacity: 0.55;
+  background: radial-gradient(circle, rgba(240, 249, 255, .95) 0%, rgba(125, 211, 252, .68) 14%, rgba(56, 189, 248, .28) 38%, rgba(56, 189, 248, 0) 70%);
+  offset-path: border-box;
+  offset-anchor: center;
+  offset-distance: 0%;
+  offset-rotate: 0deg;
+  opacity: 0.75;
   animation: cm-page-orbit 16s linear infinite;
-  will-change: transform;
   transition: opacity 0.45s ease;
 }
 
@@ -327,7 +320,7 @@ window.__ModuleLoader__.load({
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   opacity: 0.5;
-  animation: cm-ring-orbit 16s linear infinite;
+  animation: cm-ring-orbit 16s steps(110, end) infinite;
   transition: opacity 0.45s ease;
 }
 
@@ -359,41 +352,42 @@ header[data-window-drag]:has([data-conversation-tabs])::after {
   will-change: transform, opacity;
 }
 
-html:has(.cm-frame-layer[data-cm-power]) header[data-window-drag]:has([data-conversation-tabs])::after {
+html.cm-motion-powered header[data-window-drag]:has([data-conversation-tabs])::after {
   animation-duration: 3.2s;
   box-shadow: 0 0 14px color-mix(in srgb, var(--dsw-alias-link, #7aaaff) 80%, transparent), 0 0 34px color-mix(in srgb, var(--dsw-alias-link, #7aaaff) 45%, transparent);
 }
 
 /* Engine state: every always-on ring gets faster, brighter and a touch wider. */
-html:has(.cm-frame-layer[data-cm-power]) .cm-frame-rotor {
+html.cm-motion-powered .cm-frame-rotor {
   animation-duration: 5.5s;
   opacity: 1;
 }
-html:has(.cm-frame-layer[data-cm-power]) .cm-frame-edge {
+html.cm-motion-powered .cm-frame-edge {
   box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.28), inset 0 0 32px rgba(37, 99, 235, 0.15);
 }
-html:has(.cm-frame-layer[data-cm-power]) :where([data-composer-card])::before,
-html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) > div:has(+ div + [data-rightbar-col]))::after,
-html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) > div:has(+ [data-rightbar-col]))::after,
-html:has(.cm-frame-layer[data-cm-power]) :where([data-sidebar-right-panel][data-sidebar-right-open])::after {
+html.cm-motion-powered :where([data-composer-card])::before,
+html.cm-motion-powered :where(div:has(> [data-rightbar-col]) > div:has(+ div + [data-rightbar-col]))::after,
+html.cm-motion-powered :where(div:has(> [data-rightbar-col]) > div:has(+ [data-rightbar-col]))::after,
+html.cm-motion-powered :where([data-sidebar-right-panel][data-sidebar-right-open])::after {
   padding: 1.5px;
   opacity: 1;
   animation-duration: 5.5s;
 }
-html:has(.cm-frame-layer[data-cm-power]) :where([data-composer-card])::before {
+html.cm-motion-powered :where([data-composer-card])::before {
   animation-duration: 2.4s;
+  animation-timing-function: steps(48, end);
 }
-html:has(.cm-frame-layer[data-cm-power]) [data-composer-card] {
+html.cm-motion-powered [data-composer-card] {
   box-shadow: var(--dsw-elevation-soft, 0 1px 4px rgba(0, 0, 0, 0.12)), 0 0 24px rgba(56, 189, 248, 0.16);
 }
-html:has(.cm-frame-layer[data-cm-power]) .cm-ambient { opacity: .96; }
-html:has(.cm-frame-layer[data-cm-power]) .cm-aurora--a { animation-duration: 12s; }
-html:has(.cm-frame-layer[data-cm-power]) .cm-aurora--b { animation-duration: 15s; }
-html:has(.cm-frame-layer[data-cm-power]) .cm-aurora--c { animation-duration: 14s; }
-html:has(.cm-frame-layer[data-cm-power]) .cm-aurora--d { animation-duration: 17s; }
+html.cm-motion-powered .cm-ambient { opacity: .96; }
+html.cm-motion-powered .cm-aurora--a { animation-duration: 12s; }
+html.cm-motion-powered .cm-aurora--b { animation-duration: 15s; }
+html.cm-motion-powered .cm-aurora--c { animation-duration: 14s; }
+html.cm-motion-powered .cm-aurora--d { animation-duration: 17s; }
 
 /* A soft vertical light band falls through the conversation column only while working. */
-html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) > div:has(+ [data-rightbar-col]))::before {
+html.cm-motion-powered :where(div:has(> [data-rightbar-col]) > div:has(+ [data-rightbar-col]))::before {
   content: "";
   position: absolute;
   left: 0;
@@ -442,7 +436,7 @@ html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) >
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
   filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.6));
-  animation: cm-ring-orbit 1.15s linear infinite;
+  animation: cm-ring-orbit 1.15s steps(24, end) infinite;
 }
 
 .cm-confetti {
@@ -632,6 +626,30 @@ html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) >
 .pI_x6G_sidebarCol svg[data-icon="dsw-icon-pin-fill-regular"] { color: #93c5fd !important; }
 .pI_x6G_sidebarCol svg[data-icon="dsw-icon-ellipsis-outline-medium"] { color: #c084fc !important; }
 
+/* Perpetual motion is opt-in: run only while the main task is active and the tab is visible. */
+html.cm-motion-powered:not(.cm-motion-hidden) { --cm-motion-play: running; }
+.cm-aurora,
+.cm-frame-rotor,
+:where([data-composer-card])::before,
+:where(div:has(> [data-rightbar-col]) > div:has(+ div + [data-rightbar-col]))::after,
+:where(div:has(> [data-rightbar-col]) > div:has(+ [data-rightbar-col]))::after,
+:where([data-sidebar-right-panel][data-sidebar-right-open])::after,
+:where(div:has(> [data-rightbar-col]) > div:has(+ [data-rightbar-col]))::before,
+html.cm-motion-powered :where(div:has(> [data-rightbar-col]) > div:has(+ [data-rightbar-col]))::before,
+header[data-window-drag]:has([data-conversation-tabs])::after {
+  animation-play-state: var(--cm-motion-play, paused);
+}
+/* Leave the gradients visible, but stop their perpetual animations at rest. */
+html:not(.cm-motion-powered) .cm-frame-rotor { animation: none; offset-distance: 68%; }
+html:not(.cm-motion-powered) header[data-window-drag]:has([data-conversation-tabs])::after {
+  animation: none;
+  transform: translateX(95%);
+  opacity: .45;
+}
+html:not(.cm-motion-powered) .cm-ambient,
+html:not(.cm-motion-powered) .cm-aurora { will-change: auto; }
+html.cm-motion-hidden [data-question-key] > section::after { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
   .cm-frame-rotor { animation: none; opacity: 0.35; }
   :where([data-composer-card])::before,
@@ -644,7 +662,7 @@ html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) >
   }
   .cm-ambient { opacity: .28; }
   .cm-aurora { animation: none; }
-  html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) > div:has(+ [data-rightbar-col]))::before { display: none; }
+  html.cm-motion-powered :where(div:has(> [data-rightbar-col]) > div:has(+ [data-rightbar-col]))::before { display: none; }
   header[data-window-drag]:has([data-conversation-tabs])::after { display: none; }
   .cm-ritual, .cm-ritual-wash { display: none; }
   .cm-rocket { display: none; }
@@ -663,16 +681,35 @@ html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) >
       const layerRef = React.useRef(null)
 
       React.useEffect(() => {
+        const root = document.documentElement
+        root.classList.toggle('cm-motion-powered', Boolean(powered))
+        return () => root.classList.remove('cm-motion-powered')
+      }, [powered])
+
+      React.useEffect(() => {
+        const root = document.documentElement
+        const syncVisibility = () => root.classList.toggle('cm-motion-hidden', document.hidden)
+        syncVisibility()
+        document.addEventListener('visibilitychange', syncVisibility)
+        return () => {
+          document.removeEventListener('visibilitychange', syncVisibility)
+          root.classList.remove('cm-motion-hidden')
+        }
+      }, [])
+
+      React.useEffect(() => {
         const layer = layerRef.current
         if (!layer) return
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const ambient = layer.querySelector('.cm-ambient')
+        if (!ambient) return
         let raf = 0
         let x = 0
         let y = 0
         const apply = () => {
           raf = 0
-          layer.style.setProperty('--cm-tilt-x', (x / Math.max(1, window.innerWidth) * 2 - 1).toFixed(3))
-          layer.style.setProperty('--cm-tilt-y', (y / Math.max(1, window.innerHeight) * 2 - 1).toFixed(3))
+          ambient.style.setProperty('--cm-tilt-x', (x / Math.max(1, window.innerWidth) * 2 - 1).toFixed(3))
+          ambient.style.setProperty('--cm-tilt-y', (y / Math.max(1, window.innerHeight) * 2 - 1).toFixed(3))
         }
         const onMove = event => {
           if (event.pointerType === 'touch') return
@@ -681,8 +718,8 @@ html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) >
           if (!raf) raf = window.requestAnimationFrame(apply)
         }
         const onLeave = () => {
-          layer.style.setProperty('--cm-tilt-x', '0')
-          layer.style.setProperty('--cm-tilt-y', '0')
+          ambient.style.setProperty('--cm-tilt-x', '0')
+          ambient.style.setProperty('--cm-tilt-y', '0')
         }
         window.addEventListener('pointermove', onMove, { passive: true })
         document.documentElement.addEventListener('pointerleave', onLeave)
@@ -728,13 +765,13 @@ html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) >
         }
         const width = window.innerWidth
         const height = window.innerHeight
-        const dpr = Math.min(window.devicePixelRatio || 1, 2)
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
         canvas.width = Math.max(1, Math.round(width * dpr))
         canvas.height = Math.max(1, Math.round(height * dpr))
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
         const colors = ['#38bdf8', '#60a5fa', '#818cf8', '#fbbf24', '#f472b6', '#34d399', '#e0f2fe']
-        const count = Math.max(64, Math.min(140, Math.round(width / 11)))
+        const count = Math.max(48, Math.min(80, Math.round(width / 15)))
         const particles = []
         for (let i = 0; i < count; i++) {
           const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.55
@@ -794,7 +831,7 @@ html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) >
             }
             ctx.restore()
           }
-          if (alive > 0 && now - started < 2800) raf = window.requestAnimationFrame(draw)
+          if (alive > 0 && now - started < 2300) raf = window.requestAnimationFrame(draw)
           else {
             ctx.clearRect(0, 0, width, height)
             onDone()
@@ -927,7 +964,6 @@ html:has(.cm-frame-layer[data-cm-power]) :where(div:has(> [data-rightbar-col]) >
       }, [callInfo, sessionId])
 
       return h(React.Fragment, null,
-        h('style', null, CSS),
         burst > 0 ? ReactDOM.createPortal(
           h(Confetti, { key: burst, onDone: () => setBurst(0) }),
           document.body

@@ -9,7 +9,7 @@
 
 | 槽位 | 组件 | 输入 | 职责 |
 | --- | --- | --- | --- |
-| `shell.overlay` | `PageFrame` | `useSessions(isMainRunning)` | 渲染极光、极光视差、页面外缘轨道、光环、共用 `<style>` 块和运行态属性。 |
+| `shell.overlay` | `PageFrame` | `useSessions(isMainRunning)` | 渲染极光、极光视差、页面外缘轨道、光环、唯一的 `<style>` 块和运行态属性。 |
 | `conversation.composer.dock` | `SessionEffects` | `useSession`、`useChat`、`sessionId` | 追踪当前回合与工具调用；渲染撒花、点火/余辉/报错和工具涟漪 portal。 |
 
 `PageFrame` 只读取主视图会话列表状态。`SessionEffects` 每个会话视图挂载一次，用 ref 与 React state 保存自己的完成、仪式与涟漪状态。
@@ -30,16 +30,18 @@
 
 ## 视觉层
 
-- CSS 以 `<style>` 元素放在槽位组件内，插件卸载时随之移除。保留原有光环，并新增：
-  - `.cm-ambient` 与四团动画 `.cm-aurora`，遮罩把阅读中心留空；
-  - 一个 pointer 监听器只写入两个无单位的视差自定义属性，每帧最多更新一次；它不修改 `cursor`，也不绘制鼠标光晕；
+- CSS 只在 `PageFrame` 内输出一个 `<style>` 元素，插件卸载时随之移除。保留原有光环，并新增：
+  - `.cm-ambient` 与四团 `.cm-aurora`，遮罩把阅读中心留空；静止时漂移暂停；
+  - 一个 pointer 监听器只在 `.cm-ambient` 上写入两个无单位的视差自定义属性，每帧最多更新一次；它不修改 `cursor`，也不绘制鼠标光晕；
   - 对话列上的 `::before` 光带，只在覆盖层带 `data-cm-power` 时存在；
   - portal 形式的 `.cm-ritual` 光环，用于点火、完成、报错和工具涟漪，以及完成时的 `.cm-ritual-wash` 余辉。点火会额外加一圈延迟光环、一层钴蓝闪光，以及一枚从发送侧升空的 56 px 内联 SVG `.cm-rocket`；它的 `.cm-rocket-trail` 使用按输入区到视口顶部测出的 `--cm-rocket-rise`，让火焰与长光迹一路升到视口顶部。
-- 运行态由覆盖层上的 `data-cm-power` 表示，`html:has(...)` 选择器让光环与极光加速、变亮、加宽。
-- 对话头部（`header[data-window-drag]:has([data-conversation-tabs])`）的 `::after` 是一条 2px 线性渐变彗光，用 `cm-divider-flow` 沿原有底部分割线扫过；静止时 7.5s，`data-cm-power` 下 3.2s，减少动态效果时隐藏。
+- 运行态由覆盖层上的 `data-cm-power` 表示，并镜像到 `html.cm-motion-powered`；`document.visibilityState` 镜像到 `html.cm-motion-hidden`。两边共用 `--cm-motion-play` 自定义属性：只有主任务运行且标签页可见时，持续动画才运行；静止时保留静态渐变，并清掉极光的 `will-change` 提示。
+- 光环渐变仍与矩形遮罩对齐：直接旋转带遮罩的伪元素会把整个边框一起转歪。这里改为只在运行态用 `steps(...)` 步进注册的 `--cm-ring-angle`，约 20 fps（列环 5.5s / 110 步，输入区环 2.4s / 48 步，提问环 1.15s / 24 步）。这样避免每帧重新计算样式和重绘渐变，同时保留环的几何形状。
+- 页面外缘轨道改为一颗 140 px 的径向光珠。`.cm-frame-rotor` 通过 `offset-path: border-box` 与 `offset-distance` 沿视口边缘移动，替代 160vmax 的旋转锥形层；空闲时停在 68% 处。
+- 对话头部（`header[data-window-drag]:has([data-conversation-tabs])`）的 `::after` 是一条 2px 线性渐变彗光，用 `cm-divider-flow` 沿原有底部分割线扫过；唤醒时 7.5s，运行时 3.2s，静止时只留淡静态光带，减少动态效果时隐藏。
 - 一块纯 CSS 的 `.pI_x6G_sidebarCol` 规则为左侧栏换色：用 `:nth-child(8n + i)` 的循环规则给全局面板图标套八色调色板（入口数量随意，颜色循环），用 `data-icon` 给工作区控制补色，按字形给 DeepSeek HARNESS 的 SVG 上色，并给 `.hHd-Xa_newSession` 一个蓝紫渐变。只改颜色、fill、border、shadow 与 filter，不新增 DOM 或元数据。
 - 强调色来自 Host 的 `--dsw-alias-link` token，并带钴蓝 fallback。原有光环渐变仍是钴蓝。
-- 撒花是一个 `position: fixed` 的 `<canvas>`，通过 `ReactDOM.createPortal(..., document.body)` 挂到文档 body。它使用 `requestAnimationFrame`，设备像素比最多取 2，最长运行 2.8 秒。
+- 撒花是一个 `position: fixed` 的 `<canvas>`，通过 `ReactDOM.createPortal(..., document.body)` 挂到文档 body。它使用 `requestAnimationFrame`，设备像素比最多取 1.5，绘制 48–80 个粒子，最长运行 2.3 秒。
 - `prefers-reduced-motion: reduce` 会关闭光环/极光旋转、隐藏光带，并跳过所有闪回、涟漪与撒花流程。
 
 ## 隐私与失败边界

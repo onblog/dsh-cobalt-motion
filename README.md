@@ -8,7 +8,7 @@
 
 🇨🇳 <a href="README.zh-CN.md">中文</a> · 🇺🇸 English
 
-`dsh-cobalt-motion` 0.3.2 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
+`dsh-cobalt-motion` 0.3.3 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
 
 <img src="https://raw.githubusercontent.com/onblog/dsh-cobalt-motion/main/docs/images/cobalt-motion-en.png" alt="DeepSeek Harness Web UI with a cobalt aurora, light rings and colorful left sidebar" width="960">
 
@@ -20,11 +20,12 @@
 
 ## Features
 
-- **Ambient aurora**: four soft cobalt fields drift around the edges while the reading area stays clear. The aurora accelerates and brightens during a task.
-- **Always-on rings**: the composer, conversation column, and both sidebars (when open) carry a slow matching ring; the page perimeter gets a cobalt orbit.
-- **Header divider flow**: a thin cobalt comet sweeps along the conversation header's bottom rule under the tabs; it speeds up and brightens during a running task.
+- **Ambient aurora**: four soft cobalt fields frame the reading area. They are static at rest and drift faster and brighter while the main task runs.
+- **Rings and orbit**: the composer, conversation column, and both sidebars (when open) carry a matching cobalt edge; the page perimeter carries a small glow bead. They hold a static frame while idle and wake while the main task runs in a visible tab.
+- **Header divider flow**: a thin cobalt comet sweeps along the conversation header's bottom rule under the tabs while running; at rest the rule keeps a faint static glow.
 - **Colorful left sidebar**: color-only CSS accents map the panel and control icons to a repeating eight-color context-chart palette (any number of entries cycles), tint the whale and DeepSeek HARNESS wordmark cyan-to-violet, and give the New Session button a cobalt-to-violet gradient. The sidebar markup is unchanged.
 - **Running state**: when the current main-view session is running, the rings, aurora and page orbit animate faster and shine brighter, and a faint light band falls through the conversation column.
+- **Idle pause**: perpetual motion is paused when the main view is idle or the tab is hidden; the static gradients stay visible. Ring updates are stepped to about 20 fps only while active, and the perimeter uses a 140 px glow bead instead of a rotated full-screen conic layer.
 - **Tool ripples**: a short ring leaves the composer whenever a running tool call starts or finishes. Only call ids (or names) are compared.
 - **Send ignition**: when a session starts running, three bright rings flash around the composer, a cobalt flash washes upward, and a larger rocket lifts off from the send side, climbs to the top of the viewport with an animated flame, and leaves a long glowing trail.
 - **Completion afterglow + confetti**: a successfully completed turn leaves a rising confetti burst and a two-to-three second edge afterglow. Aborted, failed and max-token turns do not celebrate.
@@ -75,7 +76,7 @@ dsh plugin --profile web remove dsh-cobalt-motion
 
 ## Usage
 
-- Open a conversation. The aurora, page-edge orbit and column rings are always active while the plugin is enabled.
+- Open a conversation. The aurora, page-edge bead and column rings stay in a quiet static frame while idle; motion wakes only while the current task runs in a visible tab.
 - Send a message or run a task in the current main-view session. The field switches to the running state: the rings accelerate, the aurora brightens, and the light band descends through the conversation column.
 - Each start or finish of a running tool call sends a ripple from the composer.
 - A running session in the background does not trigger the running state.

@@ -114,3 +114,19 @@ test('running tool calls produce start and finish deltas without message text', 
   assert.equal(readRunningCalls({ legacy: { runningCalls: [] } }), '')
   assert.equal(readRunningCalls(undefined), '')
 })
+
+test('perpetual motion is power-gated and the ring repaint animation is stepped', () => {
+  assert.ok(source.includes("html.cm-motion-powered:not(.cm-motion-hidden) { --cm-motion-play: running; }"))
+  assert.ok(source.includes('animation: cm-ring-orbit 16s steps(110, end) infinite;'))
+  assert.ok(source.includes('animation: cm-ring-orbit 1.15s steps(24, end) infinite;'))
+  assert.ok(source.includes('animation-timing-function: steps(48, end);'))
+  assert.ok(source.includes('offset-path: border-box;'))
+  assert.ok(!source.includes('html:has(.cm-frame-layer[data-cm-power])'))
+  assert.equal((source.match(/h\('style', null, CSS\)/g) || []).length, 1)
+})
+
+test('aurora parallax writes to the ambient element rather than the whole overlay subtree', () => {
+  assert.ok(source.includes("const ambient = layer.querySelector('.cm-ambient')"))
+  assert.ok(source.includes("ambient.style.setProperty('--cm-tilt-x'"))
+  assert.ok(!source.includes("layer.style.setProperty('--cm-tilt-x'"))
+})

@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.3.3] - 2026-12-24
+
+### Changed
+
+- Stop perpetual motion at idle and while the tab is hidden, leaving only static gradients. A running main-view session wakes the aurora, rings and header flow; the tab visibility listener stops them again on minimize or tab switch.
+- Lower the most expensive animation cost: quantize the conic ring angle to about 20 fps while active instead of repainting every frame, replace the 160vmax rotating conic page layer with a 140 px glow bead on an `offset-path` border, and scope parallax custom properties to `.cm-ambient`.
+- Reduce sustained work: replace power-state `html:has(...)` lookups with a root class, emit one shared `<style>` element instead of two, and cap confetti at 80 particles, DPR 1.5 and 2.3 seconds.
+
 ## [0.3.2] - 2026-12-24
 
 ### Changed
