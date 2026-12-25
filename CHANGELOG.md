@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-25
+
+### Added
+
+- Support DSH 0.2.x alongside 0.3.x. The manifest now accepts `^0.2.0-rc.1 || ^0.3.0-rc.4`; verified in DSH `0.2.0-rc.1`, `0.2.1-rc.5`, `0.2.2-rc.5`, `0.2.3-alpha.4` and `0.3.0-rc.4` with the same slots, standard props, DOM markers and animations.
+
 ## [0.3.4] - 2026-12-24
 
 ### Changed

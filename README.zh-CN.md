@@ -8,7 +8,7 @@
 
 🇨🇳 中文 · 🇺🇸 <a href="README.md">English</a>
 
-`dsh-cobalt-motion` 0.3.4 · DSH `^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
+`dsh-cobalt-motion` 0.4.0 · DSH `^0.2.0-rc.1 || ^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
 
 <img src="https://raw.githubusercontent.com/onblog/dsh-cobalt-motion/main/docs/images/cobalt-motion-zh.png" alt="带钴蓝极光、光环与彩色左侧栏的 DeepSeek Harness Web 界面" width="960">
 
@@ -40,7 +40,7 @@
 
 | 项目 | 要求 |
 | --- | --- |
-| 宿主 | DSH `^0.3.0-rc.4` |
+| 宿主 | DSH `^0.2.0-rc.1 \|\| ^0.3.0-rc.4` |
 | Node.js | `>=20` |
 | 操作系统 | macOS、Linux、Windows |
 | 运行时依赖 | 无；React 与 ReactDOM 来自 DSH 的共享模块表 |
@@ -86,7 +86,7 @@ dsh plugin --profile web remove dsh-cobalt-motion
 
 ## 兼容性与设计
 
-- 已在 DSH `0.3.0-rc.4` 实测。插件依赖当前的 `shell.overlay` 与 `conversation.composer.dock` 槽位，以及 `useSessions`、`useSession`、`useChat`、`sessionId` 这些标准 props。
+- 已在 DSH `0.2.0-rc.1`、`0.2.1-rc.5`、`0.2.2-rc.5`、`0.2.3-alpha.4` 与 `0.3.0-rc.4` 验证。插件在两代版本中使用同一套 `shell.overlay`、`conversation.composer.dock` 槽位和 `useSessions`、`useSession`、`useChat`、`sessionId` 标准 props。
 - 光环与涟漪使用 DSH 当前的 DOM 标记（`data-composer-card`、`data-rightbar-col`、`data-sidebar-right-panel`、`data-question-key`）。它们不是版本化公共 API，DSH 升级后可能需要更新选择器；标记不存在时插件会安静地不生效。
 - 工具涟漪来自 `useChat` 快照里 `legacy.runningCalls` 的 id，不读取消息正文。
 - 撒花画布、仪式光环和指针效果挂在裁切过的输入卡片之外；指针层用 transform 跟踪，每帧最多更新一次。

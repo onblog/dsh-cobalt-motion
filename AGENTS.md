@@ -21,7 +21,7 @@
 
 ## Visual contract
 
-- The rings and beam depend on DSH's current DOM markers: `data-composer-card`, `data-rightbar-col`, `data-sidebar-right-panel`, `data-question-key`, and the `html:has(...)` selectors built from them.
+- The rings and beam depend on DSH's DOM markers: `data-composer-card`, `data-rightbar-col`, `data-sidebar-right-panel`, `data-question-key`, and the `:has(...)` structural selectors built from them.
 - These markers are not versioned public APIs. Treat selector changes as an upgrade risk: verify in a real DSH Web UI and keep a missing marker non-fatal.
 - Layers must stay transparent and pointer-events-none. Never paint over Host surfaces or block clicks.
 - Keep the plugin's CSS custom properties prefixed with `cm-` and use DSH `--dsw-*` tokens where a Host theme value is needed. `--dsw-alias-link` is the accent source for the aurora.
@@ -36,7 +36,7 @@
 ## Verification
 
 - Before committing, run `npm run check` and `npm pack --dry-run`.
-- Check the plugin in a real DSH `0.3.0-rc.4` Web UI: enable it in Settings → Plugins, inspect a conversation with the plugin off and on, then disable it and confirm the effects are gone.
+- Check the plugin in a real DSH Web UI from the supported range (`0.2.x` and `0.3.0-rc.4`): enable it in Settings → Plugins, inspect a conversation with the plugin off and on, then disable it and confirm the effects are gone.
 - Check both light and dark Host themes and `prefers-reduced-motion: reduce`.
 - Keep screenshot files at or below 200 KiB and update `screenshots.json` when adding or replacing one.
 - For completion changes, update `test/completion.test.mjs` and cover duplicate events, aborted/error/max-token turns and a completed turn after a fast run. For tool ripples, cover started/finished id deltas without message text.

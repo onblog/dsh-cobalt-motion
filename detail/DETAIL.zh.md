@@ -27,7 +27,7 @@
 
 ## 兼容性与限制
 
-- 声明支持 DSH `^0.3.0-rc.4`，已在 `0.3.0-rc.4` 实测。
+- 声明支持 DSH `^0.2.0-rc.1 || ^0.3.0-rc.4`，已在 `0.2.0-rc.1`、`0.2.1-rc.5`、`0.2.2-rc.5`、`0.2.3-alpha.4` 与 `0.3.0-rc.4` 验证。
 - 光环与光带依赖 DSH 当前的 DOM 标记，例如 `data-composer-card`、`data-rightbar-col`、`data-sidebar-right-panel` 与 `data-question-key`。这些标记不是版本化公共 API，DSH 升级后可能需要更新选择器；标记缺失时对应光环会直接不显示。
 - 撒花画布与仪式光环通过 React portal 挂到 `document.body`，因为输入区 dock 位于受裁切的卡片内，不能承载 fixed 的整窗覆盖层。
 - 不提供可配置的鼠标样式、速度/强度滑块、声音、按会话区分的动效设置，也不为后台会话触发动效。

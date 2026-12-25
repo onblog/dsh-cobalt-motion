@@ -48,4 +48,4 @@
 
 The module makes no network requests and uses no browser storage, cookies, telemetry, settings or user preferences. It reads session metadata only: running flags, main-view retention, the newest turn number/status/end reason, a session id and running tool-call ids (or names). It never reads message bodies, reasoning text, tool arguments or tool results.
 
-The DOM selectors are tied to the current DSH Web UI (`0.3.0-rc.4`) and are not versioned public APIs. Missing markers cause that ring to be absent; the plugin does not throw. A DSH upgrade should be checked in a real browser before widening the manifest range.
+The DOM selectors follow the DSH Web UI and are not versioned public APIs. Missing markers cause that ring to be absent; the plugin does not throw. The support range has been verified across the DSH 0.2.x lines and `0.3.0-rc.4`; a DSH upgrade should still be checked in a real browser before widening the manifest range.

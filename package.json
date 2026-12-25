@@ -1,6 +1,6 @@
 {
   "name": "dsh-cobalt-motion",
-  "version": "0.3.4",
+  "version": "0.4.0",
   "description": "Cobalt motion for the DeepSeek Harness Web UI: aurora, rings, tool ripples, ignition, afterglow and confetti.",
   "license": "AGPL-3.0-only",
   "author": {
@@ -50,7 +50,7 @@
   ],
   "engines": {
     "node": ">=20",
-    "dsh": "^0.3.0-rc.4"
+    "dsh": "^0.2.0-rc.1 || ^0.3.0-rc.4"
   },
   "dsh": {
     "manifestVersion": 1,
@@ -59,7 +59,7 @@
     "homepage": "https://github.com/onblog/dsh-cobalt-motion",
     "repository": "https://github.com/onblog/dsh-cobalt-motion",
     "engines": {
-      "dsh": "^0.3.0-rc.4"
+      "dsh": "^0.2.0-rc.1 || ^0.3.0-rc.4"
     },
     "bundle": {
       "patch": "./cordis.patch.yml",

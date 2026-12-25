@@ -7,6 +7,7 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 
 const source = fs.readFileSync(new URL('../client.js', import.meta.url), 'utf8')
+const manifest = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
 const sandbox = {
   window: { __ModuleLoader__: { load() {} } },
   console,
@@ -132,4 +133,9 @@ test('aurora parallax writes to the ambient element rather than the whole overla
   assert.ok(source.includes("const ambient = layer.querySelector('.cm-ambient')"))
   assert.ok(source.includes("ambient.style.setProperty('--cm-tilt-x'"))
   assert.ok(!source.includes("layer.style.setProperty('--cm-tilt-x'"))
+})
+
+test('manifest admits the verified DSH 0.2.x and 0.3.x range', () => {
+  assert.equal(manifest.engines.dsh, '^0.2.0-rc.1 || ^0.3.0-rc.4')
+  assert.equal(manifest.dsh.engines.dsh, manifest.engines.dsh)
 })

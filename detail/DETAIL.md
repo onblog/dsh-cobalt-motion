@@ -27,7 +27,7 @@ Cobalt Motion is a small, local-only motion layer for the DeepSeek Harness Web U
 
 ## Compatibility and limits
 
-- Declared for DSH `^0.3.0-rc.4`; tested on `0.3.0-rc.4`.
+- Declared for DSH `^0.2.0-rc.1 || ^0.3.0-rc.4`; verified on DSH `0.2.0-rc.1`, `0.2.1-rc.5`, `0.2.2-rc.5`, `0.2.3-alpha.4` and `0.3.0-rc.4`.
 - The rings and beam are styled from current DSH DOM markers such as `data-composer-card`, `data-rightbar-col`, `data-sidebar-right-panel` and `data-question-key`. Those markers are not a versioned public API, so a DSH upgrade may require selector updates. A missing marker simply makes that ring disappear.
 - The confetti canvas and ritual rings are mounted with a React portal to `document.body`, because the composer dock lives inside a clipped card and cannot host a fixed full-window overlay.
 - There are no configurable cursor styles, speed or intensity sliders, sounds, per-session effect settings or background-session running effects.
