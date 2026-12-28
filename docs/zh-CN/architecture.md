@@ -26,7 +26,7 @@
 
 `claimCelebration(sessionId, turnNo)` 是进程内的两秒去重保护，用于同时挂载的两个会话视图。`isMainRunning(sessions)` 只有在某个运行中会话的 `retainedBy.mainView` 大于 0 时才返回 true。
 
-`readRunningCalls(chat)` 把 `chat.legacy.runningCalls` 的 id 拼成短字符串；`diffRunningCalls(previous, current)` 报告新增和结束的 id。`SessionEffects` 在差异非空时放一圈小涟漪；不读取工具参数或结果。
+`readRunningCalls(chat)` 把运行中的根工具调用与嵌套工具调用 id 拼成短字符串；DSH 0.4 从 `chat.nodes.values()` 的 `tool-call` 节点及其 `subCalls` 读取，DSH 0.2/0.3 读取 `chat.legacy.runningCalls`。`diffRunningCalls(previous, current)` 报告新增和结束的 id。`SessionEffects` 在差异非空时放一圈小涟漪；不读取工具参数或结果。
 
 ## 视觉层
 
@@ -48,4 +48,4 @@
 
 模块不发起网络请求，不使用浏览器存储、Cookie、遥测、设置或用户偏好。只读取会话元数据：运行标记、主视图保留状态、最新回合编号/状态/结束原因、session id，以及运行中的工具 call id（或名称）；不读取消息正文、思考文本、工具参数或结果。
 
-DOM 选择器跟随 DSH Web UI，不是版本化公共 API。标记缺失只会让对应光环消失，不会抛错。当前支持范围已覆盖 DSH 0.2.x 各线和 `0.3.0-rc.4`；以后扩大 manifest 声明范围前，仍应先在真实浏览器中核对新版本。
+DOM 选择器跟随 DSH Web UI，不是版本化公共 API。标记缺失只会让对应光环消失，不会抛错。当前支持范围已覆盖 DSH 0.2.x 各线、`0.3.0-rc.4` 与 `0.4.0-rc.1`；以后扩大 manifest 声明范围前，仍应先在真实浏览器中核对新版本。

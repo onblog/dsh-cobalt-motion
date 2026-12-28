@@ -26,7 +26,7 @@
 
 `claimCelebration(sessionId, turnNo)` is a process-local two-second guard for duplicate session views. `isMainRunning(sessions)` returns true only when a running session has a positive `retainedBy.mainView` count.
 
-`readRunningCalls(chat)` joins the ids of `chat.legacy.runningCalls` into a short string. `diffRunningCalls(previous, current)` reports started and finished ids. `SessionEffects` fires one small ripple on a non-empty delta; it never reads the call arguments or result.
+`readRunningCalls(chat)` joins the ids of running root and nested tool calls into a short string. On DSH 0.4 it walks `tool-call` nodes from `chat.nodes.values()` and their `subCalls`; on DSH 0.2/0.3 it reads `chat.legacy.runningCalls`. `diffRunningCalls(previous, current)` reports started and finished ids. `SessionEffects` fires one small ripple on a non-empty delta; it never reads the call arguments or result.
 
 ## Visual layer
 
@@ -48,4 +48,4 @@
 
 The module makes no network requests and uses no browser storage, cookies, telemetry, settings or user preferences. It reads session metadata only: running flags, main-view retention, the newest turn number/status/end reason, a session id and running tool-call ids (or names). It never reads message bodies, reasoning text, tool arguments or tool results.
 
-The DOM selectors follow the DSH Web UI and are not versioned public APIs. Missing markers cause that ring to be absent; the plugin does not throw. The support range has been verified across the DSH 0.2.x lines and `0.3.0-rc.4`; a DSH upgrade should still be checked in a real browser before widening the manifest range.
+The DOM selectors follow the DSH Web UI and are not versioned public APIs. Missing markers cause that ring to be absent; the plugin does not throw. The support range has been verified across the DSH 0.2.x lines, `0.3.0-rc.4` and `0.4.0-rc.1`; a DSH upgrade should still be checked in a real browser before widening the manifest range.

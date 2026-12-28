@@ -89,8 +89,37 @@ function isMainRunning(state) {
     && (row.retainedBy.mainView ?? 0) > 0)
 }
 
+function collectRunningCalls(blocks, ids) {
+  if (!Array.isArray(blocks)) return
+  for (const block of blocks) {
+    if (!block) continue
+    if (block.kind !== 'tool-result') {
+      const id = block.callId || block.name
+      if (id) ids.push(id)
+    }
+    collectRunningCalls(block.subCalls, ids)
+  }
+}
+
 /** A stable string of the current root/child tool call ids, for change detection. */
 function readRunningCalls(chat) {
+  // DSH 0.4 exposes root tool rows through the Chat snapshot's live node store.
+  const nodes = chat && chat.nodes
+  if (nodes && typeof nodes.values === 'function') {
+    const ids = []
+    for (const node of nodes.values()) {
+      if (!node || node.kind !== 'tool-call' || !node.data) continue
+      const root = node.data.root
+      if (!root) continue
+      if (root.kind !== 'tool-result') {
+        const id = root.callId || root.name
+        if (id) ids.push(id)
+      }
+      collectRunningCalls(root.subCalls, ids)
+    }
+    return ids.join(TOOL_SEPARATOR)
+  }
+  // DSH 0.2 and 0.3 expose the legacy running-call list.
   const calls = chat && chat.legacy && chat.legacy.runningCalls
   if (!Array.isArray(calls) || calls.length === 0) return ''
   return calls

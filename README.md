@@ -8,7 +8,7 @@
 
 🇨🇳 <a href="README.zh-CN.md">中文</a> · 🇺🇸 English
 
-`dsh-cobalt-motion` 0.4.0 · DSH `^0.2.0-rc.1 || ^0.3.0-rc.4` · macOS / Linux / Windows · AGPL-3.0-only
+`dsh-cobalt-motion` 0.4.1 · DSH `^0.2.0-rc.1 || ^0.3.0-rc.4 || ^0.4.0-rc.1` · macOS / Linux / Windows · AGPL-3.0-only
 
 <img src="https://raw.githubusercontent.com/onblog/dsh-cobalt-motion/main/docs/images/cobalt-motion-en.png" alt="DeepSeek Harness Web UI with a cobalt aurora, light rings and colorful left sidebar" width="960">
 
@@ -40,7 +40,7 @@
 
 | Item | Requirement |
 | --- | --- |
-| Host | DSH `^0.2.0-rc.1 \|\| ^0.3.0-rc.4` |
+| Host | DSH `^0.2.0-rc.1 \|\| ^0.3.0-rc.4 \|\| ^0.4.0-rc.1` |
 | Node.js | `>=20` |
 | Operating systems | macOS, Linux, Windows |
 | Runtime dependencies | None; React and ReactDOM come from DSH's shared module table |
@@ -86,9 +86,9 @@ dsh plugin --profile web remove dsh-cobalt-motion
 
 ## Compatibility and design
 
-- Verified in DSH `0.2.0-rc.1`, `0.2.1-rc.5`, `0.2.2-rc.5`, `0.2.3-alpha.4` and `0.3.0-rc.4`. The plugin relies on the same `shell.overlay` and `conversation.composer.dock` slots and standard props (`useSessions`, `useSession`, `useChat`, `sessionId`) across both lines.
+- Verified in DSH `0.2.0-rc.1`, `0.2.1-rc.5`, `0.2.2-rc.5`, `0.2.3-alpha.4`, `0.3.0-rc.4` and `0.4.0-rc.1`. The plugin relies on the same `shell.overlay` and `conversation.composer.dock` slots and standard props (`useSessions`, `useSession`, `useChat`, `sessionId`) across all three lines.
 - The rings and ripples are styled from DSH's current DOM markers (`data-composer-card`, `data-rightbar-col`, `data-sidebar-right-panel`, `data-question-key`). These are not versioned public APIs, so a DSH upgrade may require selector updates; the plugin fails softly if a marker is absent.
-- Tool ripples come from the `legacy.runningCalls` ids in the `useChat` snapshot. No message body is consulted.
+- Tool ripples come from running tool-call ids in the `useChat` snapshot: `legacy.runningCalls` on DSH 0.2/0.3, and `tool-call` nodes including nested `subCalls` on DSH 0.4. No message body is consulted.
 - The confetti canvas and ritual rings are mounted outside the clipped composer card. The aurora parallax uses transform-only tracking, capped to one animation frame at a time.
 - The effects are transparent overlays over the Host's own surfaces, so the active light or dark DSH theme remains visible underneath. The aurora derives its accent from `--dsw-alias-link`.
 - The Host half is an empty `apply`; the Client module owns all effects. No user preference is stored.

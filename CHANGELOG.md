@@ -2,6 +2,20 @@
 
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/).
 
+## [0.4.1] - 2026-12-28
+
+### Added
+
+- Support DSH 0.4.x alongside 0.2.x and 0.3.x. The manifest now accepts `^0.2.0-rc.1 || ^0.3.0-rc.4 || ^0.4.0-rc.1`.
+
+### Fixed
+
+- Read running tool calls from the DSH 0.4 Chat node store (`tool-call` rows and nested `subCalls`) so tool ripples keep working, while keeping the `legacy.runningCalls` path for DSH 0.2/0.3.
+
+### Compatibility
+
+- Verified in DSH `0.4.0-rc.1` with the existing slots, standard props and DOM markers; 0.2.x and 0.3.x support is unchanged.
+
 ## [0.4.0] - 2026-12-25
 
 ### Added

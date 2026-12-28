@@ -36,7 +36,7 @@
 ## Verification
 
 - Before committing, run `npm run check` and `npm pack --dry-run`.
-- Check the plugin in a real DSH Web UI from the supported range (`0.2.x` and `0.3.0-rc.4`): enable it in Settings → Plugins, inspect a conversation with the plugin off and on, then disable it and confirm the effects are gone.
+- Check the plugin in a real DSH Web UI from the supported range (`0.2.x`, `0.3.0-rc.4` and `0.4.0-rc.1`): enable it in Settings → Plugins, inspect a conversation with the plugin off and on, then disable it and confirm the effects are gone.
 - Check both light and dark Host themes and `prefers-reduced-motion: reduce`.
 - Keep screenshot files at or below 200 KiB and update `screenshots.json` when adding or replacing one.
 - For completion changes, update `test/completion.test.mjs` and cover duplicate events, aborted/error/max-token turns and a completed turn after a fast run. For tool ripples, cover started/finished id deltas without message text.

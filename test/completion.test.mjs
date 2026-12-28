@@ -116,6 +116,53 @@ test('running tool calls produce start and finish deltas without message text', 
   assert.equal(readRunningCalls(undefined), '')
 })
 
+test('DSH 0.4 tool-call nodes report root and nested running calls only', () => {
+  const settledChild = { kind: 'tool-result', callId: 'child-done', subCalls: [] }
+  const chat = {
+    nodes: {
+      values: () => [
+        { kind: 'assistant-step', data: {} },
+        {
+          kind: 'tool-call',
+          data: {
+            root: {
+              kind: 'tool-result',
+              callId: 'root-done',
+              subCalls: [settledChild, { phase: 'start', callId: 'child-run', name: 'grep', subCalls: [] }],
+            },
+          },
+        },
+        {
+          kind: 'tool-call',
+          data: {
+            root: {
+              phase: 'preparing',
+              callId: 'root-run',
+              name: 'read',
+              subCalls: [{ phase: 'preparing', name: 'child-nameless', subCalls: [] }],
+            },
+          },
+        },
+        { kind: 'tool-call', data: { root: { kind: 'tool-result', callId: 'only-result', subCalls: [] } } },
+      ],
+    },
+  }
+  assert.equal(readRunningCalls(chat), ['child-run', 'root-run', 'child-nameless'].join('\u001f'))
+  const next = {
+    nodes: {
+      values: () => [{
+        kind: 'tool-call',
+        data: { root: { phase: 'start', callId: 'root-run', subCalls: [] } },
+      }],
+    },
+  }
+  assert.equal(
+    JSON.stringify(diffRunningCalls(readRunningCalls(chat), readRunningCalls(next))),
+    JSON.stringify({ started: [], finished: ['child-run', 'child-nameless'] }),
+  )
+  assert.equal(readRunningCalls({ nodes: { values: () => [{ kind: 'tool-call', data: {} }] } }), '')
+})
+
 test('perpetual motion is power-gated and the ring repaint animation is stepped', () => {
   assert.ok(source.includes('html.cm-motion-powered:not(.cm-motion-hidden):not(.cm-motion-settled) { --cm-motion-play: running; }'))
   assert.ok(source.includes('animation: cm-ring-orbit 16s steps(110, end) infinite;'))
@@ -135,7 +182,7 @@ test('aurora parallax writes to the ambient element rather than the whole overla
   assert.ok(!source.includes("layer.style.setProperty('--cm-tilt-x'"))
 })
 
-test('manifest admits the verified DSH 0.2.x and 0.3.x range', () => {
-  assert.equal(manifest.engines.dsh, '^0.2.0-rc.1 || ^0.3.0-rc.4')
+test('manifest admits the verified DSH 0.2.x, 0.3.x and 0.4.x range', () => {
+  assert.equal(manifest.engines.dsh, '^0.2.0-rc.1 || ^0.3.0-rc.4 || ^0.4.0-rc.1')
   assert.equal(manifest.dsh.engines.dsh, manifest.engines.dsh)
 })
